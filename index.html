@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calculadora Álcool x Gasolina</title>
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <main class="card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+                <h1 class="h4 mb-1">Calculadora Álcool x Gasolina</h1>
+                <small class="hint">Digite os preços e veja qual combustível compensa segundo a regra dos 70%.</small>
+            </div>
+            <div class="text-end">
+                <small class="text-muted">Pode usar vírgula</small>
+            </div>
+        </div>
+
+        <form id="formCalc" class="row g-3">
+            <div class="col-sm-6">
+                <label for="inputAlcool" class="form-label">Preço do Álcool (R$)</label>
+                <input type="text" inputmode="decimal" id="inputAlcool" class="form-control" placeholder="Ex.: 4,59"
+                    autocomplete="off" />
+            </div>
+
+            <div class="col-sm-6">
+                <label for="inputGas" class="form-label">Preço da Gasolina (R$)</label>
+                <input type="text" inputmode="decimal" id="inputGas" class="form-control" placeholder="Ex.: 6.59"
+                    autocomplete="off" />
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Calcular</button>
+                <button type="button" id="btnReset" class="btn btn-outline-secondary">Limpar</button>
+                <button type="button" id="btnExample" class="btn btn-outline-info ms-auto">Exemplo</button>
+            </div>
+        </form>
+
+        <hr class="my-3">
+
+        <!-- Área de mensagens (validação/resultado) -->
+        <div id="msgArea"></div>
+
+        <!-- Cartão com resultado detalhado -->
+        <div id="resultCard" class="mt-3 d-none">
+            <div class="card p-3 border-0">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h2 class="h5 mb-1" id="bestChoice">Melhor opção</h2>
+                        <small class="text-muted" id="explanation"></small>
+                    </div>
+                    <div class="text-end">
+                        <span id="badgeChoice" class="badge bg-secondary result-badge">Resultado</span>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <p class="mb-1"><small class="text-muted">Álcool</small></p>
+                        <p id="showAlcool" class="h6 mb-0">R$ 0,00</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p class="mb-1"><small class="text-muted">Gasolina</small></p>
+                        <p id="showGas" class="h6 mb-0">R$ 0,00</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p class="mb-1"><small class="text-muted">Relação</small></p>
+                        <p id="showRatio" class="h6 mb-0">0%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Bootstrap Bundle com Popper (para componentes JS do Bootstrap se precisar) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
